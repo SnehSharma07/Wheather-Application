@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Skycast — Weather</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=DM+Serif+Display&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <div class="app">
+    <!-- Header -->
+    <header class="header">
+      <div class="logo">☁ Skycast</div>
+      <p class="tagline">Enter any city to see live weather</p>
+    </header>
+
+    <!-- Search -->
+    <div class="search-wrap">
+      <div class="search-box">
+        <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <input type="text" id="cityInput" placeholder="Search city…" autocomplete="off" />
+        <button id="searchBtn">Go</button>
+      </div>
+      <div id="errorMsg" class="error-msg hidden">City not found. Try another name.</div>
+    </div>
+
+    <!-- Loading -->
+    <div id="loader" class="loader hidden">
+      <div class="spinner"></div>
+      <span>Fetching weather…</span>
+    </div>
+
+    <!-- Weather Card -->
+    <div id="weatherCard" class="weather-card hidden">
+
+      <!-- Top: city + date -->
+      <div class="card-top">
+        <div>
+          <h1 class="city-name" id="cityName">—</h1>
+          <p class="country" id="country">—</p>
+        </div>
+        <div class="date-time">
+          <p id="dateStr">—</p>
+          <p id="timeStr" class="time">—</p>
+        </div>
+      </div>
+
+      <!-- Main weather -->
+      <div class="main-weather">
+        <div class="temp-block">
+          <img id="weatherIcon" src="" alt="weather icon" />
+          <div class="temp" id="tempVal">—</div>
+          <div class="feels-like">Feels like <span id="feelsLike">—</span></div>
+        </div>
+        <div class="description-block">
+          <p class="weather-desc" id="weatherDesc">—</p>
+          <p class="minmax">
+            <span class="hi">↑ <span id="tempMax">—</span></span>
+            <span class="lo">↓ <span id="tempMin">—</span></span>
+          </p>
+        </div>
+      </div>
+
+      <!-- Detail Grid -->
+      <div class="detail-grid">
+        <div class="detail-tile">
+          <div class="tile-icon">💧</div>
+          <div class="tile-label">Humidity</div>
+          <div class="tile-value" id="humidity">—</div>
+        </div>
+        <div class="detail-tile">
+          <div class="tile-icon">🌬</div>
+          <div class="tile-label">Wind</div>
+          <div class="tile-value" id="wind">—</div>
+        </div>
+        <div class="detail-tile">
+          <div class="tile-icon">🔵</div>
+          <div class="tile-label">Pressure</div>
+          <div class="tile-value" id="pressure">—</div>
+        </div>
+        <div class="detail-tile">
+          <div class="tile-icon">👁</div>
+          <div class="tile-label">Visibility</div>
+          <div class="tile-value" id="visibility">—</div>
+        </div>
+        <div class="detail-tile">
+          <div class="tile-icon">🌅</div>
+          <div class="tile-label">Sunrise</div>
+          <div class="tile-value" id="sunrise">—</div>
+        </div>
+        <div class="detail-tile">
+          <div class="tile-icon">🌇</div>
+          <div class="tile-label">Sunset</div>
+          <div class="tile-value" id="sunset">—</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Placeholder state -->
+    <div id="emptyState" class="empty-state">
+      <div class="empty-icon">🌤</div>
+      <p>Search a city above to see the current weather.</p>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
